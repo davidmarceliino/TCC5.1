@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Produtividade – TCC</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-banner">
+        <h1 id="pageTitle">Portal de Produtividade</h1>
+    </header>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <section class="sidebar-box">
+                <ul class="menu-list">
+                    <li data-page="dashboard" class="active"><span class="icon">📊</span> Dashboard</li>
+                    <li data-page="calendar"><span class="icon">📅</span> Calendário Pessoal</li>
+                    <li data-page="weekly"><span class="icon">🔄</span> Rotinas Semanais</li>
+                    <li data-page="notes"><span class="icon">📝</span> Notas</li>
+                    <li data-page="advanced"><span class="icon">🔧</span> Organização Avançada</li>
+                </ul>
+            </section>
+            <section class="sidebar-box">
+                <ul class="menu-list">
+                    <li><span class="icon">⚙️</span> Configurações</li>
+                    <li><span class="icon">🔔</span> Notificações</li>
+                </ul>
+            </section>
+        </aside>
+
+        <section class="content">
+            <!-- Dashboard -->
+            <div id="dashboardArea" class="page-area active">
+                <article class="card tasks-card">
+                    <h2>Tasks</h2>
+                    <form id="taskForm" class="task-form">
+                        <label for="taskTitle" class="visually-hidden">Título da task</label>
+                        <input type="text" id="taskTitle" placeholder="Escrever task" required>
+
+                        <label for="taskTopic" class="visually-hidden">Tópico principal</label>
+                        <input type="text" id="taskTopic" placeholder="Escrever tópico principal" required>
+
+                        <label for="taskTheme" class="visually-hidden">Tema</label>
+                        <input type="text" id="taskTheme" placeholder="Escrever tema" required>
+
+                        <button type="submit">Adicionar task</button>
+                    </form>
+                    <ul id="taskList" class="task-list"></ul>
+                </article>
+                <article class="card goals-card">
+                    <h2>Principais metas em 30 dias</h2>
+                    <button id="addGoalBtn" class="add-goal-btn">+ Nova Meta</button>
+                    <div id="goalsContainer" class="goals-wrap"></div>
+                </article>
+            </div>
+
+            <!-- Calendário Pessoal -->
+            <div id="calendarArea" class="page-area">
+                <article class="card calendar-card">
+                    <h2>Calendário – Pessoal (linkado com menu)</h2>
+                    <div class="calendar-nav">
+                        <button id="prevMonth">‹</button>
+                        <span id="monthYear"></span>
+                        <button id="nextMonth">›</button>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                </article>
+            </div>
+
+            <!-- Rotinas Semanais -->
+            <div id="weeklyArea" class="page-area">
+                <article class="card weekly-card">
+                    <h2>Rotinas Semanais</h2>
+                    <div class="weekly-section">Fins de Semana</div>
+                    <div class="weekly-pair">
+                        <div class="day-column" data-day="dom">
+                            <div class="day-title">Domingo</div>
+                            <div class="routine-input-group">
+                                <label class="visually-hidden">Nova rotina domingo</label>
+                                <input type="text" placeholder="Nova rotina" />
+                                <button>+</button>
+                            </div>
+                            <ul class="routine-list"></ul>
+                        </div>
+                        <div class="day-column" data-day="sab">
+                            <div class="day-title">Sábado</div>
+                            <div class="routine-input-group">
+                                <label class="visually-hidden">Nova rotina sábado</label>
+                                <input type="text" placeholder="Nova rotina" />
+                                <button>+</button>
+                            </div>
+                            <ul class="routine-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="weekly-section">Dias de Semana</div>
+                    <div class="weekly-pair">
+                        <div class="day-column" data-day="seg">
+                            <div class="day-title">Segunda</div>
+                            <div class="routine-input-group">
+                                <label class="visually-hidden">Nova rotina segunda</label>
+                                <input type="text" placeholder="Nova rotina" />
+                                <button>+</button>
+                            </div>
+                            <ul class="routine-list"></ul>
+                        </div>
+                        <div class="day-column" data-day="ter">
+                            <div class="day-title">Terça</div>
+                            <div class="routine-input-group">
+                                <label class="visually-hidden">Nova rotina terça</label>
+                                <input type="text" placeholder="Nova rotina" />
+                                <button>+</button>
+                            </div>
+                            <ul class="routine-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="weekly-pair">
+                        <div class="day-column" data-day="qua">
+                            <div class="day-title">Quarta</div>
+                            <div class="routine-input-group">
+                                <label class="visually-hidden">Nova rotina quarta</label>
+                                <input type="text" placeholder="Nova rotina" />
+                                <button>+</button>
+                            </div>
+                            <ul class="routine-list"></ul>
+                        </div>
+                        <div class="day-column" data-day="qui">
+                            <div class="day-title">Quinta</div>
+                            <div class="routine-input-group">
+                                <label class="visually-hidden">Nova rotina quinta</label>
+                                <input type="text" placeholder="Nova rotina" />
+                                <button>+</button>
+                            </div>
+                            <ul class="routine-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="weekly-pair">
+                        <div class="day-column" data-day="sex">
+                            <div class="day-title">Sexta</div>
+                            <div class="routine-input-group">
+                                <label class="visually-hidden">Nova rotina sexta</label>
+                                <input type="text" placeholder="Nova rotina" />
+                                <button>+</button>
+                            </div>
+                            <ul class="routine-list"></ul>
+                        </div>
+                        <div class="day-column" style="visibility: hidden;"></div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Notas Rápidas -->
+            <div id="notesArea" class="page-area">
+                <article class="card notes-card">
+                    <h2>Notas Rápidas</h2>
+                    <form id="noteForm" class="note-form">
+                        <label for="noteTitle" class="visually-hidden">Título da nota</label>
+                        <input type="text" id="noteTitle" placeholder="Título da nota" required>
+
+                        <label for="noteContent" class="visually-hidden">Conteúdo da nota</label>
+                        <textarea id="noteContent" placeholder="Escreva sua nota..." rows="3" required></textarea>
+
+                        <button type="submit">Adicionar Nota</button>
+                    </form>
+                    <ul id="notesList" class="notes-list"></ul>
+                </article>
+            </div>
+
+            <!-- Organização Avançada -->
+            <div id="advancedArea" class="page-area">
+                <article class="card advanced-card">
+                    <h2>Organização Avançada</h2>
+
+                    <form id="advancedTaskForm" class="task-form">
+                        <label for="advTitle" class="visually-hidden">Título da tarefa</label>
+                        <input type="text" id="advTitle" placeholder="Título da tarefa" required>
+
+                        <label for="advCategory" class="visually-hidden">Categoria</label>
+                        <input type="text" id="advCategory" placeholder="Categoria (ex: Estudo, Trabalho)" required>
+
+                        <label for="advTags" class="visually-hidden">Etiquetas</label>
+                        <input type="text" id="advTags" placeholder="Etiquetas (separadas por vírgula)">
+
+                        <label for="advPriority" class="visually-hidden">Prioridade da tarefa</label>
+                        <select id="advPriority" required>
+                            <option value="">Prioridade</option>
+                            <option value="alta">🔴 Alta</option>
+                            <option value="media">🟡 Média</option>
+                            <option value="baixa">🟢 Baixa</option>
+                        </select>
+
+                        <label for="advDate" class="visually-hidden">Data da tarefa</label>
+                        <input type="date" id="advDate" required>
+
+                        <label for="advSubtasks" class="visually-hidden">Sub-tarefas</label>
+                        <textarea id="advSubtasks" placeholder="Sub-tarefas (uma por linha)" rows="3"></textarea>
+
+                        <button type="submit">Adicionar Tarefa</button>
+                    </form>
+
+                    <div class="filters">
+                        <label><input type="checkbox" id="filterToday"> Hoje</label>
+                        <label><input type="checkbox" id="filterPriority"> Prioridade Alta</label>
+                        <label><input type="checkbox" id="filterDone"> Concluídas</label>
+                    </div>
+
+                    <ul id="advancedTaskList" class="task-list"></ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal do Calendário -->
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Tarefas do dia</h3>
+            <form id="taskFormCal">
+                <label for="taskTitleCal" class="visually-hidden">Título da tarefa</label>
+                <input type="text" id="taskTitleCal" placeholder="Título da tarefa" required>
+
+                <label for="taskDescCal" class="visually-hidden">Descrição da tarefa</label>
+                <textarea id="taskDescCal" placeholder="Descrição (opcional)" rows="3"></textarea>
+
+                <div class="modal-actions">
+                    <button type="submit">Salvar</button>
+                    <button type="button" id="cancelModal">Cancelar</button>
+                </div>
+            </form>
+            <ul id="dayTaskList" class="day-task-list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
